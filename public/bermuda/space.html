@@ -33,12 +33,42 @@
           sans-serif;
         pointer-events: none;
       }
+      #knobs {
+        position: fixed;
+        right: 12px;
+        top: 12px;
+        display: grid;
+        gap: 2px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #cfe3ff;
+        font:
+          12px/1.4 system-ui,
+          sans-serif;
+      }
+      #knobs label {
+        display: grid;
+        grid-template-columns: 11em 9em 3.5em;
+        align-items: center;
+        gap: 6px;
+      }
+      #knobs i {
+        font-style: normal;
+        text-align: right;
+        opacity: 0.7;
+      }
+      #knobs input {
+        width: 100%;
+        margin: 0;
+      }
     </style>
-    <script type="module" crossorigin src="./assets/space-CQ4NIsLu.js"></script>
+    <script type="module" crossorigin src="./assets/space-Dxjfmnj5.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   </head>
   <body>
     <canvas id="space"></canvas>
-    <div id="panel"></div>
+    <div id="panel"></div>
+    <div id="knobs"></div>
   </body>
 </html>
