@@ -13,7 +13,7 @@ export function Toy({ toy }: { toy: ToyPage }) {
           <p className="intro">{toy.intro}</p>
           <div className="actions">
             <a className="button" href={toy.play}>
-              {`Open ${toy.name}`}
+              {toy.action ?? `Open ${toy.name}`}
             </a>
             {toy.source && (
               <a className="label" href={toy.source}>

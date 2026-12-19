@@ -23,6 +23,18 @@ function Preview({ toy }: { toy: ToyKey }) {
           />
         </div>
       );
+    case 'space':
+      return (
+        <div className="shot">
+          <img
+            src="/media/space-seifert-weber.jpg"
+            alt="Space, inside the Seifert-Weber space"
+            width={1280}
+            height={800}
+            loading="lazy"
+          />
+        </div>
+      );
     case 'bauble':
       return <Fade pictures={baubles} every={3600} />;
     case 'elements':

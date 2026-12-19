@@ -1,5 +1,5 @@
 // Reads content/: notes/<date>-<slug>.md (front matter: title, date, toy, blurb; pictures in
-// notes/img/) and toys/<toy>.md (front matter: name, sub, intro, play, source, poster).
+// notes/img/) and toys/<toy>.md (front matter: name, sub, intro, play, action, source, poster).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Note, ToyPage } from '../site';
@@ -69,6 +69,7 @@ export function readToys(contentDir: string): ToyPage[] {
       sub: data.sub || '',
       intro: data.intro || '',
       play: data.play || `/${key}/`,
+      action: data.action || undefined,
       source: data.source || undefined,
       poster: data.poster || '',
       columns: [],

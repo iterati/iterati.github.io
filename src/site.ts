@@ -28,6 +28,8 @@ export interface ToyPage {
   sub: string;
   intro: string;
   play: string;
+  /** The button's words, when "Open <name>" does not fit. */
+  action?: string;
   /** The toy's code, when it is public. */
   source?: string;
   poster: string;
