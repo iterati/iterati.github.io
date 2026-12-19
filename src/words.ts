@@ -10,7 +10,7 @@ export const links = [
   { name: 'MakerWorld', href: 'https://makerworld.com/en/@iterati' },
 ];
 
-export type ToyKey = 'bermuda' | 'elements' | 'twinky' | 'hypercube';
+export type ToyKey = 'bermuda' | 'bauble' | 'elements' | 'twinky' | 'hypercube';
 
 export interface Toy {
   key: ToyKey;
@@ -28,6 +28,13 @@ export const toys: Toy[] = [
     key: 'bermuda',
     name: 'Bermuda',
     what: 'A shader instrument. Stack patterns, ride slow waves, play it with MIDI.',
+    status: 'play it',
+    live: true,
+  },
+  {
+    key: 'bauble',
+    name: 'Bauble Playground',
+    what: 'Design a Christmas bauble in the browser, then print it. It spins.',
     status: 'play it',
     live: true,
   },

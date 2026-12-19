@@ -3,6 +3,9 @@ import type { ToyKey } from '../words';
 import { CanvasLoop, Facets, Fade } from './Motion';
 
 const elements = ['rhodec', 's2-1', 's2-2', 's2-3'].map((n) => `/media/elements-${n}.webp`);
+const baubles = ['Bulb_1', 'Potion_1', 'Outside_In_1', 'Drop_1'].map(
+  (n) => `/bauble/gallery/${n}.png`,
+);
 const twinkyDark = () => twinky(true);
 const hypercubeGrey = () => hypercube('#8a8fa3');
 
@@ -20,6 +23,8 @@ function Preview({ toy }: { toy: ToyKey }) {
           />
         </div>
       );
+    case 'bauble':
+      return <Fade pictures={baubles} every={3600} />;
     case 'elements':
       return <Fade pictures={elements} every={3600} />;
     case 'twinky':
