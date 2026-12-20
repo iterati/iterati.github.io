@@ -62,6 +62,7 @@ export function ToyCard(props: {
   live?: boolean;
   size: 'big' | 'wide' | undefined;
   href?: string;
+  play?: { href: string; action: string };
 }) {
   const body = (
     <>
@@ -75,6 +76,17 @@ export function ToyCard(props: {
     </>
   );
   const className = props.size ? `toy ${props.size}` : 'toy';
+  // two links can't nest: the card's own covers it, and the way into the toy sits above that
+  if (props.play && props.href)
+    return (
+      <div className={`${className} links`}>
+        <a className="cover" href={props.href} aria-label={props.name} />
+        {body}
+        <a className="go" href={props.play.href}>
+          {props.play.action}
+        </a>
+      </div>
+    );
   return props.href ? (
     <a className={className} href={props.href}>
       {body}

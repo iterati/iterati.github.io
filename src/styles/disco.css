@@ -160,10 +160,27 @@ section.block {
     transform 0.4s ease,
     border-color 0.4s ease;
 }
-a.toy:hover {
+a.toy:hover,
+.toy.links:hover {
   transform: translateY(-2px);
   border-color: #bdb6a8;
   color: inherit;
+}
+.toy.links {
+  position: relative;
+}
+.toy .cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.toy .go {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin: -4px 20px 20px;
+  font-size: 16px;
+  color: var(--ruby);
 }
 .toy.big {
   grid-row: span 2;

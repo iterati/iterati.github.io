@@ -20,6 +20,8 @@ export interface Toy {
   live?: boolean;
   /** Where the card goes when the toy has no page of its own here. */
   href?: string;
+  /** A link straight into the toy, under the card's words. */
+  play?: { href: string; action: string };
 }
 
 // The toy strip, in order; a toy with a content/toys/<key>.md page links to it.
@@ -49,6 +51,7 @@ export const toys: Toy[] = [
     key: 'elements',
     name: 'Elements',
     what: 'Rhombic dodecahedra I print and give away at festivals. Design your own.',
+    play: { href: '/rhodec/', action: 'Open the designer' },
     status: 'play it',
     live: true,
   },
