@@ -2,8 +2,7 @@
 name: Space
 sub: rooms without an outside
 intro: You float in a room whose walls are glued to each other, so looking out you see the same room again and again, sometimes turned. Nine real spaces from geometry, flat, round and hyperbolic, filled with light.
-play: /bermuda/space.html
-source: https://github.com/iterati/bermuda
+play: /space/
 poster: /media/space-seifert-weber.jpg
 ---
 

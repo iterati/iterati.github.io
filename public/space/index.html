@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #04050a;
+        overflow: hidden;
+      }
+      #space {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+      }
+      #panel {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #cfe3ff;
+        font:
+          max(16px, 0.85vw) / 1.6 system-ui,
+          sans-serif;
+        pointer-events: none;
+      }
+      #listen {
+        position: fixed;
+        left: 12px;
+        top: 12px;
+        max-width: 34em;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #cfe3ff;
+        font:
+          max(16px, 0.85vw) / 1.6 system-ui,
+          sans-serif;
+      }
+      #listen[hidden] {
+        display: none;
+      }
+      #listen button {
+        font: inherit;
+        color: #8fc4ff;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid #8fc4ff;
+        padding: 0 2px;
+        cursor: pointer;
+      }
+      #listen .dim {
+        opacity: 0.7;
+      }
+      #listen .note {
+        color: #ffd28a;
+      }
+      #listen .meter {
+        display: flex;
+        gap: 8px;
+        margin: 4px 0;
+      }
+      #listen .meter span {
+        display: grid;
+        justify-items: center;
+        font-size: 0.6em;
+      }
+      #listen .meter i {
+        display: block;
+        width: 10px;
+        height: 28px;
+        background: #6fb4ff;
+        transform-origin: bottom;
+        transform: scaleY(0.04);
+      }
+      #knobs {
+        position: fixed;
+        right: 12px;
+        top: 12px;
+        display: grid;
+        gap: 0.4em;
+        padding: 8px 12px;
+        max-height: calc(100% - 40px);
+        overflow-y: auto;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #cfe3ff;
+        font:
+          max(16px, 0.85vw) / 1.5 system-ui,
+          sans-serif;
+      }
+      #knobs[hidden] {
+        display: none;
+      }
+      #knobs label {
+        display: grid;
+        grid-template-columns: 8em 14em 3em;
+        align-items: center;
+        gap: 6px;
+      }
+      #knobs i {
+        font-style: normal;
+        text-align: right;
+        opacity: 0.7;
+      }
+      #knobs select {
+        font: inherit;
+        width: 100%;
+      }
+      #knobs input {
+        width: 100%;
+        margin: 0;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/space-C-lu-6ld.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/colour-Co-Np5x3.js">
+  </head>
+  <body>
+    <canvas id="space"></canvas>
+    <div id="panel"></div>
+    <div id="listen"></div>
+    <div id="knobs"></div>
+  </body>
+</html>
