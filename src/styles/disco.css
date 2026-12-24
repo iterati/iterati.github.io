@@ -424,10 +424,6 @@ footer a {
   color: var(--paper);
   background: #000;
 }
-.button.ghost {
-  background: transparent;
-  color: var(--ink);
-}
 .actions {
   display: flex;
   flex-wrap: wrap;

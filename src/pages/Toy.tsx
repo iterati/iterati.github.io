@@ -1,6 +1,9 @@
 import { Facets } from '../components/Motion';
 import type { ToyPage } from '../site';
 
+// each gallery picture has its thumbnail beside it: `x.jpg`, `x-640.webp`
+const thumb = (src: string) => src.replace(/\.\w+$/, '-640.webp');
+
 export function Toy({ toy }: { toy: ToyPage }) {
   return (
     <main className="wrap page">
@@ -15,11 +18,6 @@ export function Toy({ toy }: { toy: ToyPage }) {
             <a className="button" href={toy.play}>
               {toy.action ?? `Open ${toy.name}`}
             </a>
-            {toy.source && (
-              <a className="label" href={toy.source}>
-                source on GitHub
-              </a>
-            )}
           </div>
         </div>
       </div>
@@ -30,7 +28,7 @@ export function Toy({ toy }: { toy: ToyPage }) {
           alt={`${toy.name}, one of its looks`}
           width={1280}
           height={800}
-          loading="lazy"
+          fetchPriority="high"
         />
       </div>
       <div className="two">
@@ -52,7 +50,9 @@ export function Toy({ toy }: { toy: ToyPage }) {
           <div className="looks">
             {g.pictures.map((p) => (
               <figure key={p.src}>
-                <img src={p.src} alt="" loading="lazy" />
+                <a href={p.src} aria-label={p.alt}>
+                  <img src={thumb(p.src)} alt="" loading="lazy" fetchPriority="low" />
+                </a>
                 <figcaption>{p.alt}</figcaption>
               </figure>
             ))}

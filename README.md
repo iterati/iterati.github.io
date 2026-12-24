@@ -31,3 +31,7 @@ Commit `docs/` with the source: Pages serves it as it is (`docs/.nojekyll` keeps
 The previews' stills are in `public/media/`; the marks are `public/logo.svg` (the header),
 `public/favicon.svg` and `public/mark.svg`. The build is `src/build/`: `content.ts` reads `content/`,
 `prerender.tsx` writes each route into `docs/`.
+
+A toy page's gallery shows `x-640.webp` for `x.jpg` and links to the full picture, so a new gallery
+picture needs both files. Make the thumbnail 640 wide, WebP quality 82 with sharp YUV (without it,
+thin coloured lines turn dull).

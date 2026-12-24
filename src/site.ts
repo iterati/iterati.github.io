@@ -30,8 +30,6 @@ export interface ToyPage {
   play: string;
   /** The button's words, when "Open <name>" does not fit. */
   action?: string;
-  /** The toy's code, when it is public. */
-  source?: string;
   poster: string;
   /** Text sections, side by side. */
   columns: { title: string; html: string }[];

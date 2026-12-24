@@ -2,10 +2,18 @@ import { hypercube, twinky } from '../disco/previews';
 import type { ToyKey } from '../words';
 import { CanvasLoop, Facets, Fade } from './Motion';
 
-const elements = ['rhodec', 's2-1', 's2-2', 's2-3'].map((n) => `/media/elements-${n}.webp`);
-const baubles = ['Bulb_1', 'Potion_1', 'Outside_In_1', 'Drop_1'].map(
-  (n) => `/bauble/gallery/${n}.png`,
-);
+const elements = ['rhodec', 's2-1', 's2-2', 's2-3'].map((n) => ({
+  src: `/media/elements-${n}.webp`,
+  srcSet: `/media/elements-${n}-400.webp 400w, /media/elements-${n}.webp 800w`,
+}));
+// lossless copies of the app's own gallery PNGs, which its build owns
+const baubles = ['Bulb_1', 'Potion_1', 'Outside_In_1', 'Drop_1'].map((n) => ({
+  src: `/media/bauble-${n}.webp`,
+}));
+// how wide a small card's picture is drawn: the whole column on a phone, else a narrow one
+const cardSizes = '(max-width: 700px) calc(100vw - 46px), 274px';
+// the fading pictures sit 6% in from each side
+const fadeSizes = '(max-width: 700px) calc(88vw - 40px), 241px';
 const twinkyDark = () => twinky(true);
 const hypercubeGrey = () => hypercube('#8a8fa3');
 
@@ -27,6 +35,8 @@ function Preview({ toy }: { toy: ToyKey }) {
       return (
         <div className="shot">
           <img
+            sizes={cardSizes}
+            srcSet="/media/space-seifert-weber-640.webp 640w, /media/space-seifert-weber.jpg 1280w"
             src="/media/space-seifert-weber.jpg"
             alt="Space, inside the Seifert-Weber space"
             width={1280}
@@ -38,7 +48,7 @@ function Preview({ toy }: { toy: ToyKey }) {
     case 'bauble':
       return <Fade pictures={baubles} every={3600} />;
     case 'elements':
-      return <Fade pictures={elements} every={3600} />;
+      return <Fade pictures={elements} sizes={fadeSizes} every={3600} />;
     case 'twinky':
       return (
         <div className="shot">

@@ -32,7 +32,16 @@ export function Facets({ style }: { style?: CSSProperties }) {
 }
 
 /** Stills crossfading slowly while on screen. */
-export function Fade({ pictures, every }: { pictures: string[]; every: number }) {
+export function Fade({
+  pictures,
+  sizes,
+  every,
+}: {
+  pictures: { src: string; srcSet?: string }[];
+  /** How wide the pictures are drawn, for the ones with a `srcSet` to pick from. */
+  sizes?: string;
+  every: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0);
   useEffect(() => {
@@ -50,8 +59,16 @@ export function Fade({ pictures, every }: { pictures: string[]; every: number })
   }, [pictures.length, every]);
   return (
     <div className="shot light fade" ref={ref}>
-      {pictures.map((src, i) => (
-        <img key={src} src={src} alt="" loading="lazy" className={i === k ? 'on' : undefined} />
+      {pictures.map((p, i) => (
+        <img
+          key={p.src}
+          sizes={p.srcSet && sizes}
+          srcSet={p.srcSet}
+          src={p.src}
+          alt=""
+          loading="lazy"
+          className={i === k ? 'on' : undefined}
+        />
       ))}
     </div>
   );
