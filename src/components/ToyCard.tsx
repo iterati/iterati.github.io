@@ -1,4 +1,4 @@
-import { hypercube, twinky } from '../disco/previews';
+import { twinky } from '../disco/previews';
 import type { ToyKey } from '../words';
 import { CanvasLoop, Facets, Fade } from './Motion';
 
@@ -15,7 +15,6 @@ const cardSizes = '(max-width: 700px) calc(100vw - 46px), 274px';
 // the fading pictures sit 6% in from each side
 const fadeSizes = '(max-width: 700px) calc(88vw - 40px), 241px';
 const twinkyDark = () => twinky(true);
-const hypercubeGrey = () => hypercube('#8a8fa3');
 
 function Preview({ toy }: { toy: ToyKey }) {
   switch (toy) {
@@ -53,12 +52,6 @@ function Preview({ toy }: { toy: ToyKey }) {
       return (
         <div className="shot">
           <CanvasLoop draw={twinkyDark} />
-        </div>
-      );
-    case 'hypercube':
-      return (
-        <div className="shot">
-          <CanvasLoop draw={hypercubeGrey} />
         </div>
       );
   }

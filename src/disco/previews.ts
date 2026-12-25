@@ -1,4 +1,4 @@
-// The canvas toy previews: twinky's cone of lights and the infinity hypercube.
+// The canvas toy preview: twinky's cone of lights.
 // Both move slowly and steadily; brightness swells and settles, never switches.
 import type { Draw } from './motion';
 
@@ -41,55 +41,5 @@ export function twinky(dark: boolean): Draw {
       g.arc(q.x, q.y, s * 0.8, 0, 7);
       g.fill();
     }
-  };
-}
-
-/** A tesseract turning slowly through the fourth dimension, its reflections stepping back as in a mirror box. */
-export function hypercube(ink: string): Draw {
-  const V: number[][] = [];
-  for (let i = 0; i < 16; i++)
-    V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
-  const E: [number, number, number][] = [];
-  for (let i = 0; i < 16; i++)
-    for (let b = 0; b < 4; b++) {
-      const j = i ^ (1 << b);
-      if (j > i) E.push([i, j, b]);
-    }
-  const cols = ['#e8579b', '#f2b84b', '#4fc7b8', '#7a6cf0'];
-  return (g, W, H, t) => {
-    g.clearRect(0, 0, W, H);
-    const a = t * 0.18;
-    const b = t * 0.11;
-    const ca = Math.cos(a);
-    const sa = Math.sin(a);
-    const cb = Math.cos(b);
-    const sb = Math.sin(b);
-    const P = V.map(([x, y, z, w]) => {
-      [x, w] = [x * ca - w * sa, x * sa + w * ca];
-      [y, z] = [y * cb - z * sb, y * sb + z * cb];
-      const k = 1 / (2.6 - w);
-      return [x * k, y * k, z * k];
-    });
-    const S = Math.min(W, H) * 0.62;
-    const at = (u: number[], sc: number): [number, number] => [
-      W / 2 + (u[0] * 0.9 + u[2] * 0.35) * sc,
-      H / 2 + (u[1] * 0.9 - u[2] * 0.2) * sc,
-    ];
-    for (let depth = 3; depth >= 0; depth--) {
-      const sc = S * Math.pow(0.72, depth);
-      g.globalAlpha = depth ? 0.16 / depth : 1;
-      g.lineWidth = Math.max(1, W / 260) * (depth ? 0.8 : 1.4);
-      g.lineCap = 'round';
-      for (const [i, j, axis] of E) {
-        const [x1, y1] = at(P[i], sc);
-        const [x2, y2] = at(P[j], sc);
-        g.strokeStyle = depth ? ink : cols[axis];
-        g.beginPath();
-        g.moveTo(x1, y1);
-        g.lineTo(x2, y2);
-        g.stroke();
-      }
-    }
-    g.globalAlpha = 1;
   };
 }
