@@ -31,6 +31,10 @@ export interface ToyPage {
   /** The button's words, when "Open <name>" does not fit. */
   action?: string;
   poster: string;
+  /** A silent looping video shown in the poster's place, the poster its still. */
+  clip?: string;
+  /** The words above the text sections. */
+  story: string;
   /** Text sections, side by side. */
   columns: { title: string; html: string }[];
   /** Picture sections, as galleries. */

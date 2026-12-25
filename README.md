@@ -34,4 +34,5 @@ The previews' stills are in `public/media/`; the marks are `public/logo.svg` (th
 
 A toy page's gallery shows `x-640.webp` for `x.jpg` and links to the full picture, so a new gallery
 picture needs both files. Make the thumbnail 640 wide, WebP quality 82 with sharp YUV (without it,
-thin coloured lines turn dull).
+thin coloured lines turn dull). A `.webp` in a gallery is an
+animated loop, shown as it is, with no thumbnail; a photo `x-1200.webp` has `x-400.webp` beside it.

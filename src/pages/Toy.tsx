@@ -1,8 +1,13 @@
 import { Facets } from '../components/Motion';
 import type { ToyPage } from '../site';
 
-// each gallery picture has its thumbnail beside it: `x.jpg`, `x-640.webp`
-const thumb = (src: string) => src.replace(/\.\w+$/, '-640.webp');
+// each gallery still has its thumbnail beside it: `x.jpg`, `x-640.webp`
+const thumb = (src: string) => src.replace(/\.jpg$/, '-640.webp');
+// a photo of a print is `x-1200.webp`, with `x-400.webp` beside it
+const isPhoto = (src: string) => src.endsWith('-1200.webp');
+const photoSet = (src: string) => `${src.replace('-1200.', '-400.')} 400w, ${src} 1200w`;
+// any other `.webp` in a gallery is an animated loop of the tree, portrait and shown as it is
+const isLoop = (src: string) => src.endsWith('.webp') && !isPhoto(src);
 
 export function Toy({ toy }: { toy: ToyPage }) {
   return (
@@ -22,15 +27,32 @@ export function Toy({ toy }: { toy: ToyPage }) {
         </div>
       </div>
       <Facets style={{ marginBottom: -1 }} />
-      <div className="screen">
-        <img
-          src={toy.poster}
-          alt={`${toy.name}, one of its looks`}
-          width={1280}
-          height={800}
-          fetchPriority="high"
-        />
-      </div>
+      {toy.clip ? (
+        <div className="screen clip">
+          <video
+            src={toy.clip}
+            poster={toy.poster}
+            aria-label={`${toy.name}, one of its looks`}
+            width={1280}
+            height={720}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        </div>
+      ) : (
+        <div className="screen">
+          <img
+            src={toy.poster}
+            alt={`${toy.name}, one of its looks`}
+            width={1280}
+            height={800}
+            fetchPriority="high"
+          />
+        </div>
+      )}
+      {toy.story && <div className="prose story" dangerouslySetInnerHTML={{ __html: toy.story }} />}
       <div className="two">
         {toy.columns.map((c, i) => (
           <div key={c.title}>
@@ -51,7 +73,17 @@ export function Toy({ toy }: { toy: ToyPage }) {
             {g.pictures.map((p) => (
               <figure key={p.src}>
                 <a href={p.src} aria-label={p.alt}>
-                  <img src={thumb(p.src)} alt="" loading="lazy" fetchPriority="low" />
+                  <img
+                    className={isLoop(p.src) ? 'loop' : isPhoto(p.src) ? 'photo' : undefined}
+                    sizes={
+                      isPhoto(p.src) ? '(max-width: 700px) calc(50vw - 29px), 242px' : undefined
+                    }
+                    srcSet={isPhoto(p.src) ? photoSet(p.src) : undefined}
+                    src={thumb(p.src)}
+                    alt=""
+                    loading="lazy"
+                    fetchPriority="low"
+                  />
                 </a>
                 <figcaption>{p.alt}</figcaption>
               </figure>

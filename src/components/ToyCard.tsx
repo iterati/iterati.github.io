@@ -82,7 +82,7 @@ export function ToyCard(props: {
   // two links can't nest: the card's own covers it, and the way into the toy sits above that
   if (props.play && props.href)
     return (
-      <div className={`${className} links`}>
+      <div className={`${className} playable`}>
         <a className="cover" href={props.href} aria-label={props.name} />
         {body}
         <a className="go" href={props.play.href}>

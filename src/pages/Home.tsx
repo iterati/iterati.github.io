@@ -35,7 +35,7 @@ export function Home({ notes, toyPages }: { notes: NoteSummary[]; toyPages: stri
                 live={t.live}
                 play={t.play}
                 size={size(i)}
-                href={toyPages.includes(t.key) ? `/toys/${t.key}/` : t.href}
+                href={toyPages.includes(t.key) ? `/toys/${t.key}/` : undefined}
               />
             ))}
           </div>

@@ -161,12 +161,12 @@ section.block {
     border-color 0.4s ease;
 }
 a.toy:hover,
-.toy.links:hover {
+.toy.playable:hover {
   transform: translateY(-2px);
   border-color: #bdb6a8;
   color: inherit;
 }
-.toy.links {
+.toy.playable {
   position: relative;
 }
 .toy .cover {
@@ -378,9 +378,6 @@ footer a {
   height: auto;
   display: block;
 }
-.about-day {
-  font-size: 16px;
-}
 .about-grid figcaption {
   margin-top: 10px;
 }
@@ -400,7 +397,11 @@ footer a {
   position: relative;
   aspect-ratio: 16 / 10;
 }
-.screen img {
+.screen.clip {
+  aspect-ratio: 16 / 9;
+}
+.screen img,
+.screen video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -429,6 +430,9 @@ footer a {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 24px;
+}
+.story {
+  margin-top: 64px;
 }
 .two {
   display: grid;
@@ -476,6 +480,12 @@ kbd {
   object-fit: cover;
   display: block;
   border-radius: 3px;
+}
+.looks img.photo {
+  aspect-ratio: 4 / 3;
+}
+.looks img.loop {
+  aspect-ratio: 5 / 6;
 }
 .looks figcaption {
   margin-top: 10px;

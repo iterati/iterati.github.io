@@ -18,8 +18,6 @@ export interface Toy {
   what: string;
   status: string;
   live?: boolean;
-  /** Where the card goes when the toy has no page of its own here. */
-  href?: string;
   /** A link straight into the toy, under the card's words. */
   play?: { href: string; action: string };
 }
@@ -30,6 +28,7 @@ export const toys: Toy[] = [
     key: 'bermuda',
     name: 'Bermuda',
     what: 'A shader instrument. Stack patterns, ride slow waves, play it with MIDI.',
+    play: { href: '/bermuda/', action: 'Open Bermuda' },
     status: 'play it',
     live: true,
   },
@@ -37,6 +36,7 @@ export const toys: Toy[] = [
     key: 'space',
     name: 'Space',
     what: 'Fly through rooms whose walls lead back into themselves.',
+    play: { href: '/space/', action: 'Open Space' },
     status: 'play it',
     live: true,
   },
@@ -44,6 +44,7 @@ export const toys: Toy[] = [
     key: 'bauble',
     name: 'Bauble Playground',
     what: 'Design a Christmas bauble in the browser, then print it. It spins.',
+    play: { href: '/bauble/', action: 'Open Bauble Playground' },
     status: 'play it',
     live: true,
   },
@@ -59,8 +60,8 @@ export const toys: Toy[] = [
     key: 'twinky',
     name: 'twinky',
     what: 'My animated Christmas tree lights.',
+    play: { href: '/twinky/', action: 'Open twinky' },
     status: 'play it',
     live: true,
-    href: '/twinky/',
   },
 ];
