@@ -14,7 +14,6 @@ const baubles = ['Bulb_1', 'Potion_1', 'Outside_In_1', 'Drop_1'].map((n) => ({
 const cardSizes = '(max-width: 700px) calc(100vw - 46px), 274px';
 // the fading pictures sit 6% in from each side
 const fadeSizes = '(max-width: 700px) calc(88vw - 40px), 241px';
-const twinkyDark = () => twinky(true);
 
 function Preview({ toy }: { toy: ToyKey }) {
   switch (toy) {
@@ -51,7 +50,7 @@ function Preview({ toy }: { toy: ToyKey }) {
     case 'twinky':
       return (
         <div className="shot">
-          <CanvasLoop draw={twinkyDark} />
+          <CanvasLoop draw={twinky} />
         </div>
       );
   }

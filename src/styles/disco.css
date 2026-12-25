@@ -351,9 +351,9 @@ footer a {
 .prose p {
   margin: 0 0 1.1em;
 }
-.prose .first {
-  font-size: var(--s2);
-  line-height: 1.4;
+/* a long code line scrolls in its own box instead of widening the page on a phone */
+.prose pre {
+  overflow-x: auto;
 }
 .links {
   margin-top: 40px;
@@ -617,9 +617,6 @@ h2.gallery-title {
   }
   .prose {
     font-size: 18px;
-  }
-  .prose .first {
-    font-size: var(--s1);
   }
   .about-grid,
   .toy-hero,

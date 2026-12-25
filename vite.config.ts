@@ -52,5 +52,7 @@ function prerenderInDev(): Plugin {
 export default defineConfig({
   plugins: [react(), prerenderInDev()],
   build: { outDir: 'docs', emptyOutDir: true },
+  // The SSR build only makes the prerender script, which never reads its own copy of public/.
+  environments: { ssr: { build: { copyPublicDir: false } } },
   test: { environment: 'node', include: ['test/**/*.test.{ts,tsx}'] },
 });

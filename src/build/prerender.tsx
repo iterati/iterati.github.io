@@ -1,5 +1,5 @@
-// Renders every route to static HTML: the pages read without JavaScript, and each carries its
-// data for React to wake the shimmer and the previews.
+// Renders every route to static HTML: the pages read without JavaScript, and those that move carry
+// their data for React to wake the shimmer and the previews.
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { renderToString } from 'react-dom/server';
@@ -78,6 +78,9 @@ const text = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // JSON inside <script>: no `<` may close it early
 const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
 
+// Nothing on these moves, so the built page leaves out React and the data it would read.
+const still = new Set<Page['kind']>(['about', 'notes', 'note', 'missing']);
+
 /** `template` is the built index.html, with its <!--app-head-->, <!--app-html--> and <!--app-data--> marks. */
 export function renderRoute(route: Route, template: string): string {
   const head = `<title>${text(route.title)}</title>\n    <meta name="description" content="${attr(route.description)}" />`;
@@ -95,11 +98,16 @@ export function writeSite(contentDir: string, outDir: string): Route[] {
   for (const mark of ['<!--app-head-->', '<!--app-html-->', '<!--app-data-->'])
     if (!template.includes(mark))
       throw new Error(`${outDir}/index.html has no ${mark}: run vite build first`);
+  // Stripped here and not in renderRoute: `pnpm dev` gets its CSS through this script
+  const stillTemplate = template.replace(
+    /\s*<script type="module"[^>]*><\/script>|\s*<!--app-data-->/g,
+    '',
+  );
   const all = routes(contentDir);
   for (const r of all) {
     const file = join(outDir, r.file);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, renderRoute(r, template));
+    writeFileSync(file, renderRoute(r, still.has(r.page.kind) ? stillTemplate : template));
   }
   const img = join(contentDir, 'notes', 'img');
   if (existsSync(img)) cpSync(img, join(outDir, 'notes', 'img'), { recursive: true });

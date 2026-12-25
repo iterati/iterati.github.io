@@ -1,9 +1,9 @@
 // The canvas toy preview: twinky's cone of lights.
-// Both move slowly and steadily; brightness swells and settles, never switches.
+// It moves slowly and steadily; brightness swells and settles, never switches.
 import type { Draw } from './motion';
 
 /** twinky: a cone of lights with slow colour waves rolling up it. */
-export function twinky(dark: boolean): Draw {
+export function twinky(): Draw {
   const N = 90;
   const pts: { h: number; a: number }[] = [];
   for (let i = 0; i < N; i++) pts.push({ h: i / N, a: i * 2.4 });
@@ -30,13 +30,13 @@ export function twinky(dark: boolean): Draw {
       const wave = 0.55 + 0.45 * Math.sin(q.p.h * 9 - t * 0.9);
       const s = (2.2 + 2.2 * (q.z + 1)) * (W / 300);
       const glow = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, s * 3.2);
-      glow.addColorStop(0, `hsla(${hue},95%,${dark ? 70 : 58}%,${0.85 * wave})`);
+      glow.addColorStop(0, `hsla(${hue},95%,70%,${0.85 * wave})`);
       glow.addColorStop(1, `hsla(${hue},95%,60%,0)`);
       g.fillStyle = glow;
       g.beginPath();
       g.arc(q.x, q.y, s * 3.2, 0, 7);
       g.fill();
-      g.fillStyle = `hsla(${hue},100%,${dark ? 88 : 62}%,${0.6 + 0.4 * wave})`;
+      g.fillStyle = `hsla(${hue},100%,88%,${0.6 + 0.4 * wave})`;
       g.beginPath();
       g.arc(q.x, q.y, s * 0.8, 0, 7);
       g.fill();
