@@ -1,4 +1,4 @@
-Rhodec is built with these libraries, each under the MIT License.
+RhoDec is built with these libraries, each under the MIT License.
 
 ======================================================================
 react
