@@ -22,7 +22,7 @@ function Preview({ toy }: { toy: ToyKey }) {
         <div className="shot">
           <img
             src="/media/bermuda-look3.jpg"
-            alt="Tapestry's Tapestry 3 look"
+            alt="The Tapestry 3 look"
             width={1280}
             height={800}
             loading="lazy"
