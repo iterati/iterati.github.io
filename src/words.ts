@@ -10,7 +10,7 @@ export const links = [
   { name: 'MakerWorld', href: 'https://makerworld.com/en/@iterati' },
 ];
 
-export type ToyKey = 'bermuda' | 'space' | 'bauble' | 'rhodec' | 'twinky';
+export type ToyKey = 'bermuda' | 'space' | 'bauble' | 'rhodec' | 'twinky' | 'skies-and-seasons';
 
 export interface Toy {
   key: ToyKey;
@@ -63,5 +63,11 @@ export const toys: Toy[] = [
     play: { href: '/twinky/', action: 'Open twinky' },
     status: 'play it',
     live: true,
+  },
+  {
+    key: 'skies-and-seasons',
+    name: 'Skies & Seasons',
+    what: 'Rain comes and goes, the trees turn in autumn, snow settles on the roofs in winter.',
+    status: 'in the works',
   },
 ];

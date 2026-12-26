@@ -1,5 +1,5 @@
 // Reads content/: notes/<date>-<slug>.md (front matter: title, date, toy, blurb; pictures in
-// notes/img/) and toys/<toy>.md (front matter: name, sub, intro, play, action, poster, clip; anything above the
+// notes/img/) and toys/<toy>.md (front matter: name, sub, intro, play, action, poster, alt, clip; anything above the
 // first `## ` heading is the toy's story).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -69,9 +69,10 @@ export function readToys(contentDir: string): ToyPage[] {
       name: data.name || key,
       sub: data.sub || '',
       intro: data.intro || '',
-      play: data.play || `/${key}/`,
+      play: data.play || undefined,
       action: data.action || undefined,
       poster: data.poster || '',
+      alt: data.alt || undefined,
       clip: data.clip || undefined,
       story: renderMarkdown(body.split(/^## /m)[0].trim(), '/toys/'),
       columns: [],

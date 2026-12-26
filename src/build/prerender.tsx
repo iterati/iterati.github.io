@@ -60,7 +60,7 @@ export function routes(contentDir: string): Route[] {
     ...toys.map((toy): Route => ({
       ...at(`/toys/${toy.key}/`),
       title: `${toy.name} - iterati`,
-      description: toy.intro,
+      description: toy.intro || toy.sub,
       page: { kind: 'toy', toy: { ...toy, note: list.find((n) => n.toy === toy.key) } },
     })),
     {

@@ -27,10 +27,13 @@ export interface ToyPage {
   name: string;
   sub: string;
   intro: string;
-  play: string;
+  /** Where the button leads; a toy with nothing to open yet has none. */
+  play?: string;
   /** The button's words, when "Open <name>" does not fit. */
   action?: string;
   poster: string;
+  /** The poster's alt text, when "<name>, one of its looks" does not say what is seen. */
+  alt?: string;
   /** A silent looping video shown in the poster's place, the poster its still. */
   clip?: string;
   /** The words above the text sections. */

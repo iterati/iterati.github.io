@@ -47,6 +47,18 @@ function Preview({ toy }: { toy: ToyKey }) {
       return <Fade pictures={baubles} every={3600} />;
     case 'rhodec':
       return <Fade pictures={rhodecs} sizes={fadeSizes} every={3600} />;
+    case 'skies-and-seasons':
+      return (
+        <div className="shot">
+          <img
+            src="/media/skies-first-snow.jpg"
+            alt="First snow on an autumn forest"
+            width={1280}
+            height={800}
+            loading="lazy"
+          />
+        </div>
+      );
     case 'twinky':
       return (
         <div className="shot">

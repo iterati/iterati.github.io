@@ -79,12 +79,14 @@ export function Toy({ toy }: { toy: ToyPage }) {
           <h1>{toy.name}</h1>
         </div>
         <div>
-          <p className="intro">{toy.intro}</p>
-          <div className="actions">
-            <a className="button" href={toy.play}>
-              {toy.action ?? `Open ${toy.name}`}
-            </a>
-          </div>
+          {toy.intro && <p className="intro">{toy.intro}</p>}
+          {toy.play && (
+            <div className="actions">
+              <a className="button" href={toy.play}>
+                {toy.action ?? `Open ${toy.name}`}
+              </a>
+            </div>
+          )}
         </div>
       </div>
       <Facets style={{ marginBottom: -1 }} />
@@ -96,7 +98,7 @@ export function Toy({ toy }: { toy: ToyPage }) {
         <div className="screen">
           <img
             src={toy.poster}
-            alt={`${toy.name}, one of its looks`}
+            alt={toy.alt ?? `${toy.name}, one of its looks`}
             width={1280}
             height={800}
             fetchPriority="high"
