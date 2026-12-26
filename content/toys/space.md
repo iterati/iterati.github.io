@@ -6,6 +6,10 @@ play: /bermuda/space/
 poster: /media/space-seifert-weber.jpg
 ---
 
+I've been fascinated with "the true nature of reality" since high school. I spent a year as a physics student, and I've been to talks by string physicists. I understand just enough to have crackpot ideas about how goofy things could really be, and one of them is that the way space itself is structured might have some weirdness to it, like some of the spaces I'm rendering here.
+
+So this is where I get to fly around in that weirdness. Combining those spaces with the visual appeal of a music visualizer is just something that makes my brain smile.
+
 ## Flying it
 
 - **Drag** look around

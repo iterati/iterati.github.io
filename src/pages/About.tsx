@@ -9,9 +9,9 @@ export function About() {
           <h1 className="label kicker">About</h1>
           <div className="prose">
             <p>
-              I've been interested in technology for 40 years. The things that light me up sit where
-              math and art meet: math-as-art (#mathart), 3D printing, geometry, symmetry, and the
-              beauty in nature.
+              I've always been interested in technology. The things that light me up sit where math
+              and art meet: math-as-art (#mathart), 3D printing, geometry, symmetry, and the beauty
+              in nature.
             </p>
             <p>
               For most of my career I've owned backends and data pipelines. In my most recent role I
