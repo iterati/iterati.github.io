@@ -28,9 +28,9 @@ I still feel there are more shapes out there to find, and that's what the app is
 
 ## How it works
 
-A design is a short recipe, not a drawing. The largest here, S7.3, is two steps and 36,288 cells. CAD programs gave up on shapes that size, so this one only ever thinks in whole cells: which are there, which are missing, and which have nothing underneath.
+A design is a short recipe, not a drawing. The largest here, S7.3, is six steps and 36,288 cells. CAD programs gave up on shapes that size, so this one only ever thinks in whole cells: which are there, which are missing, and which have nothing underneath.
 
-Nothing is sent anywhere. Your designs stay in your browser, and you can save them to a file. It's made for a desktop browser.
+Nothing is sent anywhere. Your designs stay in your browser, and you can save them to a file. It works on a phone, but it's best on a desktop.
 
 Made with [React and three.js](/rhodec/licenses.txt).
 
