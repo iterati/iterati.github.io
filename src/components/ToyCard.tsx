@@ -34,9 +34,9 @@ function Preview({ toy }: { toy: ToyKey }) {
         <div className="shot">
           <img
             sizes={cardSizes}
-            srcSet="/media/space-seifert-weber-640.webp 640w, /media/space-seifert-weber.jpg 1280w"
-            src="/media/space-seifert-weber.jpg"
-            alt="Space, inside the Seifert-Weber space"
+            srcSet="/media/space-poincare-640.webp 640w, /media/space-poincare.jpg 1280w"
+            src="/media/space-poincare.jpg"
+            alt="Space, a dark faceted solid among glowing tubes in the Poincaré space"
             width={1280}
             height={800}
             loading="lazy"

@@ -3,7 +3,8 @@ name: Space
 sub: rooms without an outside
 intro: You float in a room whose walls are glued to each other, so looking out you see the same room again and again, sometimes turned. Seven real spaces from geometry, flat, round and hyperbolic, and a ring to fly inside, all filled with light.
 play: /bermuda/space/
-poster: /media/space-seifert-weber.jpg
+poster: /media/space-poincare.jpg
+alt: Poincaré space - a dark faceted solid among glowing tubes in pink, teal and gold
 ---
 
 I've been fascinated with "the true nature of reality" since high school. I spent a year as a physics student, and I've been to talks by string physicists. I understand just enough to have crackpot ideas about how goofy things could really be, and one of them is that the way space itself is structured might have some weirdness to it, like some of the spaces I'm rendering here.
@@ -31,6 +32,9 @@ It wants a desktop browser with WebGL2 and a good graphics card.
 
 ## A few of the rooms
 
-![Seifert-Weber space - hyperbolic](/media/space-seifert-weber.jpg)
-![Poincaré space - 120 rooms](/media/space-poincare.jpg)
-![Truncated octahedral space - flat](/media/space-octahedral.jpg)
+![Poincaré space - a dark faceted solid among glowing tubes in pink, teal and gold](/media/space-poincare.jpg)
+![Mirrored dodecahedron - a purple solid with orange and pink light tubes, repeated far into the dark](/media/space-mirrored.jpg)
+![Seifert-Weber space - a teal solid coming apart in plates, with red laser beams behind it](/media/space-seifert-weber.jpg)
+![Truncated octahedral space - an olive-gold solid coming apart around a white burst of green beams](/media/space-octahedral.jpg)
+![The ring, Hilbert wall - mirrored bands of grooved color curling in blue, green and violet](/media/space-ring-hilbert.jpg)
+![The ring, gyroid wall - glossy rainbow loops and hollows running down the tube](/media/space-ring-gyroid.jpg)
