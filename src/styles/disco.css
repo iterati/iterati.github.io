@@ -195,6 +195,18 @@ a.toy:hover,
 .toy.wide .facets {
   grid-column: 1 / -1;
 }
+/* from the sixth card on, a wide one sits below the big card: it takes the whole row, or a third of
+   it stays empty. Its picture takes the extra width, so the card stays low. */
+@media (min-width: 701px) {
+  .toy.wide:nth-child(n + 6) {
+    grid-column: 1 / -1;
+    grid-template-columns: 2fr 1fr;
+  }
+  .toy.wide:nth-child(n + 6) .shot {
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
+}
 .facets {
   display: grid;
   grid-template-columns: repeat(48, 1fr);
