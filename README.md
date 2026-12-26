@@ -28,7 +28,8 @@ Commit `docs/` with the source: Pages serves it as it is (`docs/.nojekyll` keeps
 | `/bermuda/`                 | sends on to `tapestry/`     | part of that build, as is `/bermuda/space.html`                  |
 | `/space/`                   | Space's old address         | `public/space/`, sends on to `/bermuda/space/`                   |
 | `/bauble/`                  | Bauble Playground itself    | `public/bauble/`, its own build copied in untouched              |
-| `/rhodec/`                  | the Elements designer       | `public/rhodec/`, its own build copied in untouched              |
+| `/toys/elements/`           | RhoDec's old page address   | `public/toys/elements/`, sends on to `/toys/rhodec/`             |
+| `/rhodec/`                  | the RhoDec designer         | `public/rhodec/`, its own build copied in untouched              |
 | `/twinky/`                  | twinky itself               | `public/twinky/`, its own build copied in untouched              |
 | `/404.html`                 | where old addresses land    | `src/pages/NotFound.tsx`                                         |
 

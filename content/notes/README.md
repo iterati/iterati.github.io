@@ -7,7 +7,7 @@ Its front matter:
 ---
 title: The note's title
 date: 2026-11-20
-toy: elements
+toy: rhodec
 blurb: One line for the notes list.
 ---
 ```

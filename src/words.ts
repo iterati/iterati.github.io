@@ -10,7 +10,7 @@ export const links = [
   { name: 'MakerWorld', href: 'https://makerworld.com/en/@iterati' },
 ];
 
-export type ToyKey = 'bermuda' | 'space' | 'bauble' | 'elements' | 'twinky';
+export type ToyKey = 'bermuda' | 'space' | 'bauble' | 'rhodec' | 'twinky';
 
 export interface Toy {
   key: ToyKey;
@@ -49,8 +49,8 @@ export const toys: Toy[] = [
     live: true,
   },
   {
-    key: 'elements',
-    name: 'Elements',
+    key: 'rhodec',
+    name: 'RhoDec',
     what: 'Rhombic dodecahedra I print and give away at festivals. Design your own.',
     play: { href: '/rhodec/', action: 'Open the designer' },
     status: 'play it',

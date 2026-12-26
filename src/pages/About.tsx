@@ -1,6 +1,6 @@
 import { Links } from '../components/Layout';
 
-// The captain's own words as approved, the links and one Element.
+// The captain's own words as approved, the links and one RhoDec.
 export function About() {
   return (
     <main className="wrap page">
@@ -39,7 +39,7 @@ export function About() {
         <aside>
           <figure>
             <img src="/media/elements-rhodec.webp" alt="" width="300" height="300" />
-            <figcaption className="label">one Element, from the corner</figcaption>
+            <figcaption className="label">one RhoDec, from the corner</figcaption>
           </figure>
         </aside>
       </div>

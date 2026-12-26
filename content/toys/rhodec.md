@@ -1,5 +1,5 @@
 ---
-name: Elements
+name: RhoDec
 sub: Zen Shape Garden
 intro: Take one rhombic dodecahedron, a solid with twelve diamond faces that fills space with no gaps, and repeat it. Then repeat what you got. I print these and give them away at festivals; this is the tool I design them with.
 play: /rhodec/
