@@ -17,18 +17,20 @@ Commit `docs/` with the source: Pages serves it as it is (`docs/.nojekyll` keeps
 
 ## Where things are
 
-| Address                     | What                     | Source                                                           |
-| --------------------------- | ------------------------ | ---------------------------------------------------------------- |
-| `/`                         | hello, toys, notes       | `src/pages/Home.tsx`, the words in `src/words.ts`                |
-| `/about/`                   | About                    | `src/pages/About.tsx`                                            |
-| `/notes/`, `/notes/<slug>/` | every note; one note     | `content/notes/<date>-<slug>.md` (see `content/notes/README.md`) |
-| `/toys/<toy>/`              | a toy's page             | `content/toys/<toy>.md`                                          |
-| `/bermuda/`                 | Bermuda itself           | `public/bermuda/`, its own build copied in untouched             |
-| `/space/`                   | Space itself             | `public/space/`, its own build copied in untouched               |
-| `/bauble/`                  | Bauble Playground itself | `public/bauble/`, its own build copied in untouched              |
-| `/rhodec/`                  | the Elements designer    | `public/rhodec/`, its own build copied in untouched              |
-| `/twinky/`                  | twinky itself            | `public/twinky/`, its own build copied in untouched              |
-| `/404.html`                 | where old addresses land | `src/pages/NotFound.tsx`                                         |
+| Address                     | What                        | Source                                                           |
+| --------------------------- | --------------------------- | ---------------------------------------------------------------- |
+| `/`                         | hello, toys, notes          | `src/pages/Home.tsx`, the words in `src/words.ts`                |
+| `/about/`                   | About                       | `src/pages/About.tsx`                                            |
+| `/notes/`, `/notes/<slug>/` | every note; one note        | `content/notes/<date>-<slug>.md` (see `content/notes/README.md`) |
+| `/toys/<toy>/`              | a toy's page                | `content/toys/<toy>.md`                                          |
+| `/bermuda/tapestry/`        | Bermuda's tapestry renderer | `public/bermuda/`, Bermuda's own build copied in untouched       |
+| `/bermuda/space/`           | Space itself                | `public/bermuda/`, the same build                                |
+| `/bermuda/`                 | sends on to `tapestry/`     | part of that build, as is `/bermuda/space.html`                  |
+| `/space/`                   | Space's old address         | `public/space/`, sends on to `/bermuda/space/`                   |
+| `/bauble/`                  | Bauble Playground itself    | `public/bauble/`, its own build copied in untouched              |
+| `/rhodec/`                  | the Elements designer       | `public/rhodec/`, its own build copied in untouched              |
+| `/twinky/`                  | twinky itself               | `public/twinky/`, its own build copied in untouched              |
+| `/404.html`                 | where old addresses land    | `src/pages/NotFound.tsx`                                         |
 
 The previews' stills are in `public/media/`; the marks are `public/logo.svg` (the header),
 `public/favicon.svg` and `public/mark.svg`. The build is `src/build/`: `content.ts` reads `content/`,
