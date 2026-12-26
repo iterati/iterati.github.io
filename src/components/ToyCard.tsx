@@ -10,19 +10,19 @@ const rhodecs = ['rhodec', 's2-1', 's2-2', 's2-3'].map((n) => ({
 const baubles = ['Bulb_1', 'Potion_1', 'Outside_In_1', 'Drop_1'].map((n) => ({
   src: `/media/bauble-${n}.webp`,
 }));
-// how wide a small card's picture is drawn: the whole column on a phone, else a narrow one
-const cardSizes = '(max-width: 700px) calc(100vw - 46px), 274px';
+// how wide a card's picture is drawn: the whole column on a phone, else a third of the row
+const cardSizes = '(max-width: 700px) calc(100vw - 46px), 331px';
 // the fading pictures sit 6% in from each side
-const fadeSizes = '(max-width: 700px) calc(88vw - 40px), 241px';
+const fadeSizes = '(max-width: 700px) calc(88vw - 40px), 291px';
 
 function Preview({ toy }: { toy: ToyKey }) {
   switch (toy) {
-    case 'bermuda':
+    case 'tapestry':
       return (
         <div className="shot">
           <img
             src="/media/bermuda-look3.jpg"
-            alt="Bermuda's Tapestry 3 look"
+            alt="Tapestry's Tapestry 3 look"
             width={1280}
             height={800}
             loading="lazy"
@@ -74,7 +74,6 @@ export function ToyCard(props: {
   what: string;
   status: string;
   live?: boolean;
-  size: 'big' | 'wide' | undefined;
   href?: string;
   play?: { href: string; action: string };
 }) {
@@ -89,11 +88,10 @@ export function ToyCard(props: {
       </div>
     </>
   );
-  const className = props.size ? `toy ${props.size}` : 'toy';
   // two links can't nest: the card's own covers it, and the way into the toy sits above that
   if (props.play && props.href)
     return (
-      <div className={`${className} playable`}>
+      <div className="toy playable">
         <a className="cover" href={props.href} aria-label={props.name} />
         {body}
         <a className="go" href={props.play.href}>
@@ -102,10 +100,10 @@ export function ToyCard(props: {
       </div>
     );
   return props.href ? (
-    <a className={className} href={props.href}>
+    <a className="toy" href={props.href}>
       {body}
     </a>
   ) : (
-    <div className={className}>{body}</div>
+    <div className="toy">{body}</div>
   );
 }

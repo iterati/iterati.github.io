@@ -1,6 +1,6 @@
 ---
 title: A fixture note
-toy: bermuda
+toy: tapestry
 blurb: Proves a note renders.
 ---
 

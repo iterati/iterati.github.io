@@ -51,7 +51,7 @@ describe('prerender', () => {
       'notes/index.html',
       'notes/a-fixture-note/index.html',
       'notes/an-older-note/index.html',
-      'toys/bermuda/index.html',
+      'toys/tapestry/index.html',
       '404.html',
     ];
     expect(routes(fixture).map((r) => r.file)).toEqual(files);
@@ -67,13 +67,13 @@ describe('prerender', () => {
       '<figure><img src="/notes/img/dot.svg" alt="A dot" loading="lazy"><figcaption>One dot, captioned.</figcaption></figure>',
     );
     expect(html).toContain('older: An older note');
-    expect(html).toContain('href="/toys/bermuda/"');
+    expect(html).toContain('href="/toys/tapestry/"');
     expect(existsSync(join(sample.out, 'notes/img/dot.svg'))).toBe(true);
   });
 
   it('sends script only to the pages that move', () => {
     const { read } = sample;
-    for (const f of ['index.html', 'toys/bermuda/index.html']) {
+    for (const f of ['index.html', 'toys/tapestry/index.html']) {
       expect(read(f), f).toContain('<script type="module" src="/app.js">');
       expect(read(f), f).toContain('<script id="page-data" type="application/json">');
     }

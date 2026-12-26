@@ -25,7 +25,7 @@ So this is where I get to fly around in that weirdness. Combining those spaces w
 
 In the Poincaré space you walk out through one wall and come back in through the opposite one; after 120 rooms you have seen all there is. In the Seifert-Weber space there is no end to it.
 
-The seven spaces are drawn by following light through every room it crosses, live, on the GPU. The idea comes from Jeff Weeks' [Curved Spaces](https://www.geometrygames.org/CurvedSpaces/). It's part of Bermuda, beside the tapestries.
+The seven spaces are drawn by following light through every room it crosses, live, on the GPU. The idea comes from Jeff Weeks' [Curved Spaces](https://www.geometrygames.org/CurvedSpaces/). It sits beside Tapestry.
 
 It wants a desktop browser with WebGL2 and a good graphics card.
 

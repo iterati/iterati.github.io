@@ -1,7 +1,7 @@
 ---
-name: Bermuda
+name: Tapestry
 sub: a shader instrument
-intro: Bermuda draws patterns on the GPU, live: hexes, stars, pinwheels, rings. Each look is a stack of levels - a lattice, a shape, a twist, a colour - and any knob can ride a slow wave or a MIDI control.
+intro: Tapestry draws patterns on the GPU, live: hexes, stars, pinwheels, rings. Each look is a stack of levels - a lattice, a shape, a twist, a colour - and any knob can ride a slow wave or a MIDI control.
 play: /bermuda/tapestry/
 poster: /media/bermuda-look0.jpg
 ---

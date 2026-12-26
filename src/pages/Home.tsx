@@ -4,10 +4,6 @@ import { ToyCard } from '../components/ToyCard';
 import type { NoteSummary } from '../site';
 import { hello, toys } from '../words';
 
-// The first toy is the big card beside two rows of two; an odd one left over at the end goes wide.
-const size = (i: number) =>
-  i === 0 ? 'big' : i === toys.length - 1 && toys.length % 2 === 0 ? 'wide' : undefined;
-
 export function Home({ notes, toyPages }: { notes: NoteSummary[]; toyPages: string[] }) {
   return (
     <>
@@ -25,7 +21,7 @@ export function Home({ notes, toyPages }: { notes: NoteSummary[]; toyPages: stri
             <span className="label">things I&apos;ve made, and some I&apos;m making</span>
           </div>
           <div className="toys">
-            {toys.map((t, i) => (
+            {toys.map((t) => (
               <ToyCard
                 key={t.key}
                 toy={t.key}
@@ -34,7 +30,6 @@ export function Home({ notes, toyPages }: { notes: NoteSummary[]; toyPages: stri
                 status={t.status}
                 live={t.live}
                 play={t.play}
-                size={size(i)}
                 href={toyPages.includes(t.key) ? `/toys/${t.key}/` : undefined}
               />
             ))}
