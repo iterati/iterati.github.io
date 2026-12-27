@@ -7,7 +7,7 @@ action: Open the designer
 poster: /media/rhodec-s5-2.jpg
 ---
 
-The RhoDec project was my first attempt at using my new 3D printer for art. I wasn't experienced with CAD and didn't have a strong idea of what to build, so I thought about geometry. Only so many shapes can tile endlessly in 3D space, and the RhoDec is one of them. Fun fact: my inspiration for using it came from Jeff Weeks' [Curved Spaces](https://www.geometrygames.org/CurvedSpaces/index.html.en), a project I'm currently building on in my Space project.
+The RhoDec project was my first attempt at using my new 3D printer for art. I wasn't experienced with CAD and didn't have a strong idea of what to build, so I thought about geometry. Only so many shapes can tile endlessly in 3D space, and the RhoDec is one of them. Fun fact: my inspiration for using it came from Jeff Weeks' [Curved Spaces](https://www.geometrygames.org/CurvedSpaces/index.html.en), a project I'm currently building on in my Manifolds project.
 
 I learned a lot about how to make things that are hard to print printable. I used to joke that I was a "zen shape gardener": as my models grew in complexity, OnShape would take forever to load, so waiting 15-20 seconds between commands to get a re-render wasn't unusual. The manual supports were an issue too. There were so many, and it was easy to miss one.
 

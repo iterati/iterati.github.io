@@ -1,5 +1,5 @@
 import { twinky } from '../disco/previews';
-import type { ToyKey } from '../words';
+import type { CardKey, Toy } from '../words';
 import { CanvasLoop, Facets, Fade } from './Motion';
 
 const rhodecs = ['rhodec', 's2-1', 's2-2', 's2-3'].map((n) => ({
@@ -12,37 +12,21 @@ const baubles = ['Bulb_1', 'Potion_1', 'Outside_In_1', 'Drop_1'].map((n) => ({
 }));
 // how wide a card's picture is drawn: the whole column on a phone, else a third of the row
 const cardSizes = '(max-width: 700px) calc(100vw - 46px), 331px';
+// one picture from each of Bermuda's renderers, taking turns
+const bermuda = [
+  { src: '/media/bermuda-look3.jpg' },
+  {
+    src: '/media/space-poincare.jpg',
+    srcSet: '/media/space-poincare-640.webp 640w, /media/space-poincare.jpg 1280w',
+  },
+];
 // the fading pictures sit 6% in from each side
 const fadeSizes = '(max-width: 700px) calc(88vw - 40px), 291px';
 
-function Preview({ toy }: { toy: ToyKey }) {
+function Preview({ toy }: { toy: CardKey }) {
   switch (toy) {
-    case 'tapestry':
-      return (
-        <div className="shot">
-          <img
-            src="/media/bermuda-look3.jpg"
-            alt="The Tapestry 3 look"
-            width={1280}
-            height={800}
-            loading="lazy"
-          />
-        </div>
-      );
-    case 'space':
-      return (
-        <div className="shot">
-          <img
-            sizes={cardSizes}
-            srcSet="/media/space-poincare-640.webp 640w, /media/space-poincare.jpg 1280w"
-            src="/media/space-poincare.jpg"
-            alt="Space, a dark faceted solid among glowing tubes in the Poincaré space"
-            width={1280}
-            height={800}
-            loading="lazy"
-          />
-        </div>
-      );
+    case 'bermuda':
+      return <Fade pictures={bermuda} sizes={cardSizes} every={3600} full />;
     case 'bauble':
       return <Fade pictures={baubles} every={3600} />;
     case 'rhodec':
@@ -69,13 +53,13 @@ function Preview({ toy }: { toy: ToyKey }) {
 }
 
 export function ToyCard(props: {
-  toy: ToyKey;
+  toy: CardKey;
   name: string;
   what: string;
   status: string;
   live?: boolean;
   href?: string;
-  play?: { href: string; action: string };
+  play?: Toy['play'];
 }) {
   const body = (
     <>
@@ -94,9 +78,13 @@ export function ToyCard(props: {
       <div className="toy playable">
         <a className="cover" href={props.href} aria-label={props.name} />
         {body}
-        <a className="go" href={props.play.href}>
-          {props.play.action}
-        </a>
+        <div className="go">
+          {props.play.map((p) => (
+            <a key={p.href} href={p.href}>
+              {p.action}
+            </a>
+          ))}
+        </div>
       </div>
     );
   return props.href ? (

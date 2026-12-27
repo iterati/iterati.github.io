@@ -36,11 +36,14 @@ export function Fade({
   pictures,
   sizes,
   every,
+  full,
 }: {
   pictures: { src: string; srcSet?: string }[];
   /** How wide the pictures are drawn, for the ones with a `srcSet` to pick from. */
   sizes?: string;
   every: number;
+  /** Screenshots fill the frame; without this the pictures are things, set in from a white ground. */
+  full?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0);
@@ -58,7 +61,7 @@ export function Fade({
     };
   }, [pictures.length, every]);
   return (
-    <div className="shot light fade" ref={ref}>
+    <div className={full ? 'shot fade full' : 'shot light fade'} ref={ref}>
       {pictures.map((p, i) => (
         <img
           key={p.src}

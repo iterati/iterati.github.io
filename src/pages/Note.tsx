@@ -1,5 +1,5 @@
 import type { Note as NoteData, NoteSummary } from '../site';
-import { toys } from '../words';
+import { renderers, toys } from '../words';
 
 export function Note({
   note,
@@ -10,7 +10,7 @@ export function Note({
   older?: NoteSummary;
   toyPage?: boolean;
 }) {
-  const toy = toys.find((t) => t.key === note.toy);
+  const toy = [...toys, ...renderers].find((t) => t.key === note.toy);
   return (
     <main className="wrap page">
       <article className="post">

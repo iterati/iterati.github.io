@@ -1,7 +1,9 @@
 ---
-name: Tapestry
+name: Tapestries
+parent: bermuda
+tile: A shader instrument. Stack patterns, ride slow waves, play it with MIDI.
 sub: Live, Layered Music Visualizer
-intro: Tapestry draws patterns on the GPU, live: hexes, stars, pinwheels, rings. Each look is a stack of levels - a lattice, a shape, a twist, a colour - and any knob can ride a slow wave or a MIDI control.
+intro: Tapestries draws patterns on the GPU, live: hexes, stars, pinwheels, rings. Each look is a stack of levels - a lattice, a shape, a twist, a colour - and any knob can ride a slow wave or a MIDI control.
 play: /bermuda/tapestry/
 poster: /media/bermuda-card.jpg
 clip: /media/bermuda-card.mp4
@@ -13,7 +15,7 @@ I had some programming in college, but my major leaned more toward hardware. Wha
 
 Music visualization in real time has always been the goal: something with the complexity of the sheep, but as responsive as AVS. Separately, when I had some free time and the creative juices were flowing, I found ShaderToy and discovered the "tapestry" kind of fractal. It was so close to flam3!
 
-Tapestry is all of those things rolled into one: fractals, shaders and flam3, layered together and driven by MIDI and the music itself. And more. It's a project I've been working on for a long time, and with my notes, a proper agentic workflow and a little time, I was able to build my dream in days. If there's one thing it taught me, it's that knowing what you want, and how you want it to work, is critical to really working with agents and getting proper results.
+Tapestries is all of those things rolled into one: fractals, shaders and flam3, layered together and driven by MIDI and the music itself. And more. It's a project I've been working on for a long time, and with my notes, a proper agentic workflow and a little time, I was able to build my dream in days. If there's one thing it taught me, it's that knowing what you want, and how you want it to work, is critical to really working with agents and getting proper results.
 
 ## Playing it
 

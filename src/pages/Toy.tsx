@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Facets } from '../components/Motion';
 import { isStill } from '../disco/motion';
-import type { ToyPage } from '../site';
+import type { Part, ToyPage } from '../site';
+import { toys } from '../words';
 
 // each gallery still has its thumbnail beside it: `x.jpg`, `x-640.webp`
 const thumb = (src: string) => src.replace(/\.jpg$/, '-640.webp');
@@ -70,12 +71,50 @@ function Loop({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+// Each renderer large enough not to be missed, with the way to its page and to its app.
+function Parts({ parts }: { parts: Part[] }) {
+  return (
+    <section>
+      <h2 className="small gallery-title">The renderers</h2>
+      <div className="toys">
+        {parts.map((p) => (
+          <div className="toy playable" key={p.key}>
+            <a className="cover" href={`/toys/${p.key}/`} aria-label={p.name} />
+            <Facets />
+            <div className="shot">
+              <img src={thumb(p.poster)} alt={p.alt ?? ''} width={640} height={400} />
+            </div>
+            <div className="txt">
+              <h3>{p.name}</h3>
+              <p>{p.tile}</p>
+            </div>
+            <div className="go">
+              <a href={`/toys/${p.key}/`}>{`More about ${p.name}`}</a>
+              {p.play && <a href={p.play}>{`Open ${p.name}`}</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Toy({ toy }: { toy: ToyPage }) {
+  const parent = toys.find((t) => t.key === toy.parent);
   return (
     <main className="wrap page">
       <div className="toy-hero">
         <div>
-          <p className="label kicker">{`Toys / ${toy.sub}`}</p>
+          <p className="label kicker">
+            {'Toys / '}
+            {parent && (
+              <>
+                <a href={`/toys/${parent.key}/`}>{parent.name}</a>
+                {' / '}
+              </>
+            )}
+            {toy.sub}
+          </p>
           <h1>{toy.name}</h1>
         </div>
         <div>
@@ -89,23 +128,28 @@ export function Toy({ toy }: { toy: ToyPage }) {
           )}
         </div>
       </div>
-      <Facets style={{ marginBottom: -1 }} />
-      {toy.clip ? (
-        <div className="screen clip">
-          <Clip src={toy.clip} poster={toy.poster} label={`${toy.name}, one of its looks`} />
-        </div>
-      ) : (
-        <div className="screen">
-          <img
-            src={toy.poster}
-            alt={toy.alt ?? `${toy.name}, one of its looks`}
-            width={1280}
-            height={800}
-            fetchPriority="high"
-          />
-        </div>
+      {toy.poster && (
+        <>
+          <Facets style={{ marginBottom: -1 }} />
+          {toy.clip ? (
+            <div className="screen clip">
+              <Clip src={toy.clip} poster={toy.poster} label={`${toy.name}, one of its looks`} />
+            </div>
+          ) : (
+            <div className="screen">
+              <img
+                src={toy.poster}
+                alt={toy.alt ?? `${toy.name}, one of its looks`}
+                width={1280}
+                height={800}
+                fetchPriority="high"
+              />
+            </div>
+          )}
+        </>
       )}
       {toy.story && <div className="prose story" dangerouslySetInnerHTML={{ __html: toy.story }} />}
+      {toy.parts && <Parts parts={toy.parts} />}
       <div className="two">
         {toy.columns.map((c, i) => (
           <div key={c.title}>

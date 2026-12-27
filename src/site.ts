@@ -22,11 +22,20 @@ export interface Picture {
   alt: string;
 }
 
+/** A renderer as a tile on the page of the toy it is a part of. */
+export type Part = Pick<ToyPage, 'key' | 'name' | 'poster' | 'alt' | 'play'> & { tile: string };
+
 export interface ToyPage {
   key: string;
   name: string;
   sub: string;
+  /** The toy this one is a part of, linked above its name. */
+  parent?: string;
   intro: string;
+  /** This toy's few sentences on its parent's page. */
+  tile?: string;
+  /** The toys that are parts of this one, shown as tiles. */
+  parts?: Part[];
   /** Where the button leads; a toy with nothing to open yet has none. */
   play?: string;
   /** The button's words, when "Open <name>" does not fit. */

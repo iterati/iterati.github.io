@@ -1,6 +1,6 @@
 // Reads content/: notes/<date>-<slug>.md (front matter: title, date, toy, blurb; pictures in
-// notes/img/) and toys/<toy>.md (front matter: name, sub, intro, play, action, poster, alt, clip; anything above the
-// first `## ` heading is the toy's story).
+// notes/img/) and toys/<toy>.md (front matter: name, sub, parent, parts, tile, intro, play, action, poster, alt, clip; anything
+// above the first `## ` heading is the toy's story; `parts` lists the keys of the toys shown as tiles).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Note, ToyPage } from '../site';
@@ -61,14 +61,17 @@ export function readNotes(contentDir: string): Note[] {
 
 export function readToys(contentDir: string): ToyPage[] {
   const dir = join(contentDir, 'toys');
-  return markdownFiles(dir).map((file) => {
+  const parts = new Map<string, string[]>();
+  const toys = markdownFiles(dir).map((file) => {
     const { data, body } = frontMatter(readFileSync(join(dir, file), 'utf8'));
     const key = file.slice(0, -3);
     const toy: ToyPage = {
       key,
       name: data.name || key,
       sub: data.sub || '',
+      parent: data.parent || undefined,
       intro: data.intro || '',
+      tile: data.tile || undefined,
       play: data.play || undefined,
       action: data.action || undefined,
       poster: data.poster || '',
@@ -83,6 +86,15 @@ export function readToys(contentDir: string): ToyPage[] {
       if (pics) toy.galleries.push({ title: s.title, pictures: pics });
       else toy.columns.push({ title: s.title, html: renderMarkdown(s.md, '/toys/') });
     }
+    if (data.parts) parts.set(key, data.parts.split(' '));
     return toy;
   });
+  for (const toy of toys)
+    toy.parts = parts.get(toy.key)?.map((key) => {
+      const part = toys.find((t) => t.key === key);
+      if (!part?.tile) throw new Error(`${toy.key}: no page with a tile for its part "${key}"`);
+      const { name, poster, alt, play, tile } = part;
+      return { key, name, poster, alt, play, tile };
+    });
+  return toys;
 }
