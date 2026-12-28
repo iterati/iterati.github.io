@@ -5,8 +5,8 @@ tile: A shader instrument. Stack patterns, ride slow waves, play it with MIDI.
 sub: Live, Layered Music Visualizer
 intro: Tapestries draws patterns on the GPU, live: hexes, stars, pinwheels, rings. Each look is a stack of levels - a lattice, a shape, a twist, a colour - and any knob can ride a slow wave or a MIDI control.
 play: /bermuda/tapestry/
-poster: /media/bermuda-card.jpg
-clip: /media/bermuda-card.mp4
+poster: /media/tapestry-clip.jpg
+clip: /media/tapestry-clip.mp4
 ---
 
 I got my start making things early. The first one I remember was a mana-steal function for a MUD I played back in 9th grade. Then came AVS. I had a big MP3 collection before Napster, and every song I listened to went through WinAMP. I loved Milkdrop, so when AVS dropped I spent HOURS making visualizers and sharing them online. A few of mine ended up highly rated.

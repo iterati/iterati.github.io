@@ -2,27 +2,36 @@
 name: Particles
 parent: bermuda
 sub: in the works
-tile: Ink and smoke that move as a fluid. The bass, mids, highs and kicks of the music each stir it in their own way.
-intro: Ink and smoke, moved as a fluid and stirred by music.
+tile: Ink, smoke and fireworks on a fluid, taking turns. The music and the mouse stir them.
+intro: Ink, smoke and fireworks on a fluid, one look at a time, stirred by music.
+play: /bermuda/particles/
 poster: /media/particles-1.jpg
-alt: Ink in many colors curling into threads and swirls on a dark ground
+alt: Streams of yellow, violet and pink ink folding into one another on black
 ---
 
 ## What you see
 
-**Ink** in many colors, drawn out into threads and curls.
+**Ink**: three streams, one in each of three colors, folding into each other.
 
-**Smoke** lit by colored lamps.
+**Smoke** in banks, lit by colored lamps and lasers.
 
-**The music**: bass, mids, highs and kicks each stir the fluid in their own way.
+**Fireworks** of ten kinds, thrown into the same fluid.
+
+**Turns**: one look shows at a time, and they all meet at a drop.
+
+**The music**: a kick throws a streamer, the mids curl it, the highs feed fine threads and a drop lets go.
+
+**Your hand**: drag to stir, click to throw.
+
+**Shape, Material and Light**: three big sliders.
 
 ## Where it stands
 
-It is being built, and can't be opened from here yet.
+It is still being built.
 
 ## A few of the looks
 
-![Thin rings and curls of colored ink](/media/particles-2.jpg)
-![A gold and blue whirl of ink above a magenta plume](/media/particles-3.jpg)
-![Pale blue smoke folding over itself in beams of light](/media/particles-4.jpg)
-![White smoke curling under a lamp](/media/particles-5.jpg)
+![A fan of lasers through pink and blue smoke](/media/particles-2.jpg)
+![Pink and teal fireworks with lasers behind them](/media/particles-3.jpg)
+![A yellow wireframe firework and a peach burst over violet smoke](/media/particles-4.jpg)
+![Pink, blue and teal ink curling into long tails](/media/particles-5.jpg)

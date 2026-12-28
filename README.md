@@ -25,6 +25,10 @@ Commit `docs/` with the source: Pages serves it as it is (`docs/.nojekyll` keeps
 | `/toys/<toy>/`              | a toy's page              | `content/toys/<toy>.md`                                          |
 | `/bermuda/tapestry/`        | Tapestry itself           | `public/bermuda/`, Tapestry's own build copied in untouched      |
 | `/bermuda/space/`           | Space itself              | `public/bermuda/`, the same build                                |
+| `/bermuda/tori/`            | Tori itself               | `public/bermuda/`, the same build                                |
+| `/bermuda/infinity/`        | Infinities itself         | `public/bermuda/`, the same build                                |
+| `/bermuda/particles/`       | Particles itself          | `public/bermuda/`, the same build                                |
+| `/bermuda/perspective/`     | Perspectives itself       | `public/bermuda/`, the same build                                |
 | `/bermuda/`                 | sends on to `tapestry/`   | part of that build, as is `/bermuda/space.html`                  |
 | `/space/`                   | Space's old address       | `public/space/`, sends on to `/bermuda/space/`                   |
 | `/bauble/`                  | Bauble Playground itself  | `public/bauble/`, its own build copied in untouched              |

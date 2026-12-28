@@ -1,7 +1,7 @@
 ---
 name: Bermuda
 sub: an experiment
-parts: tapestry space tori infinities particles
+parts: tapestry space tori infinities particles perspectives
 ---
 
 Bermuda is an experiment. It's where I build visualizers that react to music and MIDI, and each one is its own renderer.

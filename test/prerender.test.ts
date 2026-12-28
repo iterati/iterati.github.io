@@ -112,6 +112,8 @@ describe('prerender', () => {
       '/bermuda/space/',
       '/bermuda/tori/',
       '/bermuda/infinity/',
+      '/bermuda/particles/',
+      '/bermuda/perspective/',
     ]) {
       expect(home).toContain(`href="${app}"`);
       expect(site.read('toys/bermuda/index.html')).toContain(`href="${app}"`);
@@ -122,20 +124,25 @@ describe('prerender', () => {
 
   it('gives every renderer a tile on the Bermuda page and a page of its own', () => {
     const bermuda = site.read('toys/bermuda/index.html');
-    for (const key of ['tapestry', 'space', 'tori', 'infinities', 'particles']) {
+    for (const key of ['tapestry', 'space', 'tori', 'infinities', 'particles', 'perspectives']) {
       expect(bermuda).toContain(`href="/toys/${key}/"`);
       const page = site.read(`toys/${key}/index.html`);
       expect(page).toContain('href="/toys/bermuda/"');
     }
     const tiles = [...bermuda.matchAll(/<img src="(\/media\/[^"]+)"/g)].map((m) => m[1]);
-    expect(tiles).toHaveLength(5);
+    expect(tiles).toHaveLength(6);
     for (const file of tiles) expect(existsSync(join('public', file)), file).toBe(true);
-    // nothing to open until a renderer's app is up
-    expect(site.read('toys/particles/index.html')).not.toContain('class="button"');
-    expect(site.read('toys/tori/index.html')).toContain('class="button" href="/bermuda/tori/"');
-    expect(site.read('toys/infinities/index.html')).toContain(
-      'class="button" href="/bermuda/infinity/"',
-    );
+    for (const [key, app] of [
+      ['particles', 'particles'],
+      ['perspectives', 'perspective'],
+      ['tori', 'tori'],
+      ['infinities', 'infinity'],
+    ]) {
+      expect(site.read(`toys/${key}/index.html`)).toContain(
+        `class="button" href="/bermuda/${app}/"`,
+      );
+      expect(existsSync(join('public/bermuda', app, 'index.html')), app).toBe(true);
+    }
   });
 
   it('has every gallery picture and its sibling in public/', () => {

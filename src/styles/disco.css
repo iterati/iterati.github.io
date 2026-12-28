@@ -639,6 +639,16 @@ h2.gallery-title {
     margin: 0 20px 0 0;
   }
 }
+/* between a phone and a wide screen the mirror ball takes the right 42% of the hello, so the words stop short of it */
+@media (min-width: 700px) and (max-width: 1100px) {
+  .hello.own,
+  .day {
+    max-width: calc(58vw - 64px);
+  }
+  .hello.own {
+    font-size: min(var(--s5), 5.6vw);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .logo,
   .toy,

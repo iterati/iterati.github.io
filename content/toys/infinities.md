@@ -6,7 +6,7 @@ tile: Rooms made of mirrors, with lit edges that repeat into the distance. A cub
 intro: Rooms made of mirrors with lit edges, repeating into the distance.
 play: /bermuda/infinity/
 poster: /media/infinities-1.jpg
-alt: Inside the mirrored cube in a cube, strips of colored lights repeating into the distance
+alt: Inside a mirrored icosahedron, edges lit in green, gold and violet repeating into the distance
 ---
 
 ## What you see
@@ -15,7 +15,9 @@ alt: Inside the mirrored cube in a cube, strips of colored lights repeating into
 
 **A cube in a cube** that turns through the fourth dimension.
 
-**More shapes** are coming: the rhombic dodecahedron, the icosahedron and others.
+**Ten shapes**: the cube, the rhombic dodecahedron, the icosahedron and others, empty or with a copy inside.
+
+**Shape, Material and Light**: three big sliders.
 
 ## Where it stands
 
@@ -23,7 +25,7 @@ It is still being built.
 
 ## A few of the views
 
-![Lit edges in green and violet meeting at a corner, their reflections behind](/media/infinities-2.jpg)
-![Partway through a turn, a green beam close by and a maze of reflected edges](/media/infinities-3.jpg)
-![Orange, pink and violet lights down every edge](/media/infinities-4.jpg)
-![Blue and green edges, the reflections shrinking toward the middle](/media/infinities-5.jpg)
+![A dodecahedron with a smaller one in it, edges lit in pink, violet and blue](/media/infinities-2.jpg)
+![Teal and blue edges in a rhombic dodecahedron, repeating without end](/media/infinities-3.jpg)
+![Orange and pink edges in hexagons, in a truncated octahedron](/media/infinities-4.jpg)
+![Red, violet and blue edges meeting in starbursts in an octahedron](/media/infinities-5.jpg)

@@ -1,23 +1,28 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <title>Infinity</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinities</title>
     <link rel="icon" href="data:," />
-    <style>
-      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
-      canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
-      #note { position: fixed; left: 8px; bottom: 8px; font: 13px monospace; color: #667; }
-    </style>
-    <script type="module" crossorigin src="../assets/infinity-40glHrkF.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="../assets/colour-D4sqyH2x.js">
-    <link rel="modulepreload" crossorigin href="../assets/palette-BDWCTPfe.js">
+    <script type="module" crossorigin src="../assets/infinity-2pL2i7ts.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/context-D3XY06_d.js">
+    <link rel="modulepreload" crossorigin href="../assets/pages-BXG0P7n4.js">
+    <link rel="modulepreload" crossorigin href="../assets/params-Cgvv6VKP.js">
+    <link rel="modulepreload" crossorigin href="../assets/step-aQ78c7IY.js">
+    <link rel="modulepreload" crossorigin href="../assets/look-y2MCcifk.js">
+    <link rel="modulepreload" crossorigin href="../assets/page-CanxxwJ5.js">
+    <link rel="modulepreload" crossorigin href="../assets/warm-pBMAIPAD.js">
+    <link rel="stylesheet" crossorigin href="../assets/pages-r21zGagF.css">
+    <link rel="stylesheet" crossorigin href="../assets/params-07GHDLNY.css">
   </head>
   <body>
     <canvas id="c"></canvas>
-    <div id="note">1-9 0 - shape &middot; N nested / empty &middot; T turn &middot; drag to look &middot; O outside &middot; C computer sound &middot; F music file</div>
-    <!-- ?shape=cube  ?version=empty  ?state=turning  ?view=outside  ?pattern=line|cells|bass|sparks|breath|drop
+    <div id="panel"></div>
+    <div id="listen"></div>
+    <div id="knobs"></div>
+    <canvas id="ear" width="960" height="320" hidden></canvas>
+    <!-- ?shape=cube (held; without one the show picks)  ?version=empty  ?state=turning  ?view=outside  ?pattern=line|cells|bass|sparks|breath|drop
          ?held: no clock of its own (tools/infinity.mjs) -->
   </body>
 </html>

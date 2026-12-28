@@ -6,7 +6,7 @@ sub: rooms without an outside
 intro: You float in a room whose walls are glued to each other, so looking out you see the same room again and again, sometimes turned. Seven real spaces from geometry, flat, round and hyperbolic, all filled with light.
 play: /bermuda/space/
 poster: /media/space-poincare.jpg
-alt: Poincaré space - a dark faceted solid among glowing tubes in pink, teal and gold
+alt: Poincaré space - a solid of dark glass among tubes of light in pink, teal and gold
 ---
 
 I've been fascinated with "the true nature of reality" since high school. I spent a year as a physics student, and I've been to talks by string physicists. I understand just enough to have crackpot ideas about how goofy things could really be, and one of them is that the way space itself is structured might have some weirdness to it, like some of the spaces I'm rendering here.
@@ -34,7 +34,7 @@ It wants a desktop browser with WebGL2 and a good graphics card.
 
 ## A few of the rooms
 
-![Poincaré space - a dark faceted solid among glowing tubes in pink, teal and gold](/media/space-poincare.jpg)
-![Mirrored dodecahedron - a purple solid with orange and pink light tubes, repeated far into the dark](/media/space-mirrored.jpg)
-![Seifert-Weber space - a teal solid coming apart in plates, with red laser beams behind it](/media/space-seifert-weber.jpg)
-![Truncated octahedral space - an olive-gold solid coming apart around a white burst of green beams](/media/space-octahedral.jpg)
+![Poincaré space - a solid of dark glass among tubes of light in pink, teal and gold](/media/space-poincare.jpg)
+![Mirrored dodecahedron - a copper glass solid in a web of lines, repeated far into the dark](/media/space-mirrored.jpg)
+![Seifert-Weber space - a teal glass solid among beams, with a fine web of rooms behind it](/media/space-seifert-weber.jpg)
+![Truncated octahedral space - a rose glass solid pierced by pink and blue beams](/media/space-octahedral.jpg)

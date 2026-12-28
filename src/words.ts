@@ -11,7 +11,8 @@ export const links = [
 ];
 
 export type CardKey = 'bermuda' | 'bauble' | 'rhodec' | 'twinky' | 'skies-and-seasons';
-export type ToyKey = CardKey | 'tapestry' | 'space' | 'tori' | 'infinities' | 'particles';
+export type ToyKey =
+  CardKey | 'tapestry' | 'space' | 'tori' | 'infinities' | 'particles' | 'perspectives';
 
 // Bermuda's renderers with a page of their own: no card, but a note can be about one.
 export const renderers: { key: ToyKey; name: string }[] = [
@@ -34,6 +35,10 @@ export const renderers: { key: ToyKey; name: string }[] = [
   {
     key: 'particles',
     name: 'Particles',
+  },
+  {
+    key: 'perspectives',
+    name: 'Perspectives',
   },
 ];
 
@@ -58,6 +63,8 @@ export const toys: Toy[] = [
       { href: '/bermuda/space/', action: 'Manifolds' },
       { href: '/bermuda/tori/', action: 'Tori' },
       { href: '/bermuda/infinity/', action: 'Infinities' },
+      { href: '/bermuda/particles/', action: 'Particles' },
+      { href: '/bermuda/perspective/', action: 'Perspectives' },
     ],
     status: 'play it',
     live: true,
